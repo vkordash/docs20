@@ -1,0 +1,25 @@
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #007ad9;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.download-link:hover {
+  text-decoration: underline;
+}
+
+.download-link.disabled {
+  color: #999;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.text-warning {
+  color: #e53935;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}

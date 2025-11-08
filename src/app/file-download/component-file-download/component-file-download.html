@@ -1,0 +1,12 @@
+<button 
+    pButton
+    type="button"
+    icon="pi pi-download"
+    class="ml-2" 
+    severity="info"
+    label="Завантажити"
+    (click)="downloadFile()"
+    [disabled]="downloading">
+</button>
+
+<p-progressBar *ngIf="downloading" [value]="progress" [showValue]="true" styleClass="mt-3"></p-progressBar>

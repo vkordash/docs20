@@ -1,0 +1,14 @@
+{
+  "apiBaseUrl": "http://192.168.77.253:20022",
+  "nameOrg" : "Менська міська рада",
+  "siteUrl": "https://mena.cg.gov.ua",
+  "id_org" : 18717,
+  "show_fields_card" :{
+    "accepteddate": true,
+    "issueddate": true,
+    "validfrom": true,
+    "validto": true,
+    "status": true,
+    "creatorname": true
+  }
+}

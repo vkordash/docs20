@@ -1,0 +1,116 @@
+<div class="card p-8" role="region" aria-label="Інформація про документ">
+  <div class="grid formgrid">
+
+    <!-- № документа -->
+    <div class="col-12 md:col-6 p-2">
+      <label for="number">№ документа</label>
+      <input id="number" type="text" class="p-inputtext w-full" [value]="Card.num" disabled aria-label="Номер документа" />
+    </div>
+
+    <div class="col-12 md:col-6 p-2">
+      <label for="accepteddate">Дата ухвалення</label>
+      <input id="accepteddate" type="text" class="p-inputtext w-full" [value]="Card.accepteddate | date: 'dd/MM/yyyy'" disabled aria-label="Дата ухвалення" />
+    </div>
+
+    <!-- Назва -->
+    <div class="col-12 md:col-12 p-2">
+      <label for="title">Назва</label>
+      <textarea id="title" rows="3" class="p-inputtext w-full" disabled aria-label="Назва документа">{{ Card.title | decodeHtml }}</textarea>
+    </div>
+    
+
+    @if (show_fields.issueddate) {
+      <div class="col-12 md:col-4 p-2">
+        <label for="issueddate">Дата оприлюднення</label>
+        <input id="issueddate" type="text" class="p-inputtext w-full" [value]="Card.issueddate | date: 'dd/MM/yyyy'" disabled aria-label="Дата оприлюднення" />
+      </div>
+    }
+
+    @if (show_fields.validfrom) {
+      <div class="col-12 md:col-4 p-2">
+        <label for="validfrom">Дата набрання чинності</label>
+        <input id="validfrom" type="text" class="p-inputtext w-full" [value]="Card.validfrom | date: 'dd/MM/yyyy'" disabled aria-label="Дата набрання чинності" />
+      </div>
+    }
+
+    @if (show_fields.validto) {
+      <div class="col-12 md:col-4 p-2">
+        <label for="validto">Дата завершення дії</label>
+        <input id="validto" type="text" class="p-inputtext w-full" [value]="Card.validto | date: 'dd/MM/yyyy'" disabled aria-label="Набрання завершення" />
+      </div>
+    }
+    
+    @if (show_fields.status) {
+      <div class="col-12 md:col-4 p-2">
+        <label for="status">Статус документа</label>
+        <input id="status" type="text" class="p-inputtext w-full" [value]="Card.status" disabled aria-label="Статус документу" />
+      </div>
+    }
+
+    @if (show_fields.creatorname) {
+      <div class="col-12 md:col-6 p-2">
+        <label for="creatorname">Автор документу</label>
+        <input id="creatorname" type="text" class="p-inputtext w-full" [value]="Card.creatorname" disabled aria-label="Автор документу" />
+      </div>
+    }
+
+    <!--
+    <div class="col-12 md:col-6 p-2">
+      <label for="branch">Галузь</label>
+      <input id="branch" type="text" class="p-inputtext w-full" [value]="Card.sector" disabled aria-label="Галузь" />
+    </div>
+
+    <div class="col-12 md:col-6 p-2">
+      <label for="keywords">Ключові слова</label>
+      <input id="keywords" type="text" class="p-inputtext w-full" [value]="Card.keywords" disabled aria-label="Ключові слова" />
+    </div>
+
+    <div class="col-12 md:col-6 p-2">
+      <label for="typeFile">Тип, носій</label>
+      <input id="typeFile" type="text" class="p-inputtext w-full" [value]="Card.typ" disabled aria-label="Тип документа" />
+    </div>
+
+    <div class="col-12 p-2">
+      <label for="formPlace">Форма та місце зберігання</label>
+      <input id="formPlace" type="text" class="p-inputtext w-full" [value]="Card.place" disabled aria-label="Місце зберігання документа" />
+    </div>-->
+
+  </div>
+
+  <!-- Файли -->
+  <table class="mt-6" role="list" aria-label="Пов’язані файли">
+    <tr *ngFor="let file of Card.attach" >
+      <td  class="w-10">
+       <app-component-file-download-link [fileUrl]="''+file.fullpath" [fileName]="''+file.fullname"></app-component-file-download-link>
+      </td>  
+      <td>
+        <button
+          pButton
+          type="button"
+          icon="pi pi-eye"
+          class="ml-2"
+          label="Перегляд"
+          (click)="showDialog(file)"
+          aria-label="Переглянути файл"
+        >
+        </button>
+      </td>
+      <td>
+        <app-component-file-download
+          [FilePath]="file.fullpath"
+          [FileName]="file.fullname"
+        >
+        </app-component-file-download> 
+      </td>
+          
+    </tr>
+  </table>
+</div>
+
+
+<app-component-only-office-viewer
+  [fileUrl]="pathFile"
+  [fileName]="nameFile"
+  [fileExt]="extFile"
+  [updateTime]="updateTime"
+></app-component-only-office-viewer>

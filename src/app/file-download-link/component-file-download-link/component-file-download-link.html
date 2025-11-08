@@ -1,0 +1,16 @@
+<a
+  href="#"
+  (click)="downloadFile($event)"
+  [attr.aria-label]="'Завантажити файл ' + fileName"
+  class="download-link"
+  [class.disabled]="loading || !fileUrl"
+  [attr.aria-disabled]="loading || !fileUrl"
+>
+  <i class="pi pi-download" aria-hidden="true"></i>
+  <span *ngIf="!loading">{{fileName | decodeHtml}}</span>
+  <span *ngIf="loading">Завантаження...</span>
+</a>
+
+<div *ngIf="error" class="text-warning" role="alert" aria-live="assertive">
+  Не вдалося завантажити файл. Спробуйте пізніше.
+</div>

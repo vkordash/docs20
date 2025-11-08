@@ -1,0 +1,225 @@
+<div class="main-news-container p-3">
+<form
+        [formGroup]="searchForm"
+        (ngSubmit)="onSearch()"
+        role="search"
+        aria-label="Форма пошуку документів"
+        >
+        <div class="flex flex-column md:flex-row md:align-items-end gap-3 flex-wrap pb-3">
+            <!-- Номер -->
+            <div class="flex flex-column">
+                <label for="num">Номер</label>
+                <input
+                id="num"
+                type="text"
+                pInputText
+                formControlName="num"
+                aria-label="Номер документа"
+                (change)="onSearch()"
+                />
+            </div>
+
+            <!-- Період -->
+            <div class="flex flex-column">
+                <label for="dateRange">Період</label>
+                <p-datepicker 
+                id="dateRange"
+                formControlName="dateRange"
+                selectionMode="range"
+                [showIcon]="true"
+                placeholder="Виберіть період"
+                aria-label="Виберіть період"
+                (onClose)="onSearch()"
+                ></p-datepicker >
+            </div>
+
+            <!-- Текст -->
+            <div class="flex flex-column">
+                <label for="txt">Текст</label>
+                <div class="p-inputgroup">
+                <input
+                    id="txt"
+                    type="text"
+                    pInputText
+                    formControlName="txt"
+                    aria-label="Текст у назві"
+                    (ngModelChange)="onSearch()"                    
+                />      
+                </div>
+            </div>
+
+            <!-- Тип документу -->
+            <div class="flex flex-column">
+                <label for="typeDoc">Тип документу</label>
+                <p-select
+                id="typeDoc"
+                formControlName="SelectedTypeDocument"
+                [options]="PubTypeDocuments"
+                placeholder="Тип документу"
+                optionLabel="name"
+                [showClear]="true"
+                [filter]="true"
+                filterBy="name"
+                aria-label="Тип документу"
+                (onChange)="onSearch()"
+                ></p-select>
+            </div>
+
+            <div class="flex flex-column">
+                <label for="typeEvent">Подія</label>
+                <p-select
+                id="typeEvent"
+                formControlName="SelectedEvent"
+                [options]="PubEvents"
+                placeholder="Подія"
+                optionLabel="name"
+                [filter]="true"
+                filterBy="name"
+                [showClear]="true"
+                aria-label="Подія"
+                (onChange)="onSearch()"
+                ></p-select>
+            </div>
+            <!-- Кнопки -->
+            <div class="flex flex-column">
+                <p-button
+                type="submit"
+                label="Пошук"
+                severity="info"
+                icon="pi pi-search"
+                class="mr-2"
+                aria-label="Кнопка пошуку"
+                ></p-button>
+            </div>
+            <div class="flex flex-column">
+                <p-button
+                type="button"
+                label="Очистити"
+                severity="info"
+                icon="pi pi-refresh"
+                class="p-button-secondary"
+                (click)="onClearForm()"
+                aria-label="Кнопка очистки форми"
+                ></p-button>
+            </div>
+            <div class="flex flex-column">
+                <p-button
+                type="button"
+                label="JSON"
+                severity="info"
+                icon="pi pi-file-import"
+                class="mr-2"
+                (click)="onExportJSON()"
+                aria-label="Кнопка експорту данних в форматі JSON"
+                ></p-button>
+            </div>
+            <div class="flex flex-column">
+                <p-button
+                type="button"
+                label="XLSX"
+                severity="info"
+                icon="pi pi-download"
+                class="mr-2"
+                (click)="onExportXLSX()"
+                aria-label="Кнопка експорту данних в форматі XLSX"
+                ></p-button>
+            </div>         
+        </div>
+    </form> 
+    
+<div class="p-field p-col ml-auto text-right">
+    Всього: {{ totalRecords }}
+</div>
+    
+<p-progressBar *ngIf="loading" mode="indeterminate" aria-label="Завантаження результатів"></p-progressBar>
+    <div>
+        <p-chip  *ngFor="let _chip of name_event" label="{{_chip}}" [removable]="true" (onRemove)="chipRemove()" />
+    </div>
+
+    <p-table 
+        [value]="listdocs"
+        [rows]="rows" 
+        dataKey="id_card"
+        [expandedRowKeys]="expandedRows"
+        [showCurrentPageReport]="true"
+        (onRowExpand)="onRowExpand($event)"
+        (onRowCollapse)="onRowCollapse($event)"
+        [(first)]="first"
+        styleClass="p-datatable-striped" 
+        [tableStyle]="{'min-width': '50rem'}"  
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        [rowsPerPageOptions]="[10,25,50]">
+
+    <ng-template #header>
+        <tr>
+        <th aria-hidden="true"></th>
+        <th scope="col">Номер</th>
+        <th scope="col">Дата</th>
+        <th scope="col">Назва документу</th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-item let-expanded="expanded">
+        <tr>
+            <td>
+                <button
+                    pButton
+                    type="button"
+                    severity="info"
+                    [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+                    class="p-button-text"
+                    (click)="toggleRow(item.id_card, expanded)"
+                    aria-label="Кнопка розкриття списку документів">
+                </button>
+            </td>     
+            <td>{{ item.num }}</td>
+            <td>{{ item.accepteddate | date: 'dd/MM/yyyy' }}</td>
+            <td>
+                <div class="name_doc">
+                    <a [routerLink]="['/card']" [queryParams]="{'id':item.id_card}" target="_blank">{{ item.title | decodeHtml }}</a>                       
+                </div>
+                <div class="name_menu" (click)="set_name_event(item.event)">{{item.name_event}}</div>
+                <div class="name_menu" (click)="set_type_doc(item.typ)">{{item.type_doc}}</div>
+            </td>
+        </tr>
+    </ng-template> 
+    <ng-template #expandedrow let-item>
+        <tr>
+            <td colspan="4">
+                <div class="ml-5 p-1 border-1 surface-border border-round font-italic">
+                    <table *ngIf="CardDetails?.[item.id_card] && !loadingDetails?.[item.id_card]">
+                        <tr *ngFor="let file of CardDetails[item.id_card]" class="mb-1">
+                        <td class="w-10">
+                                <app-component-file-download-link [fileUrl]="file.fullpath" [fileName]="file.fullname"></app-component-file-download-link>
+                        </td>
+                        <td>
+                                <app-component-file-download [FilePath]="file.fullpath" [FileName]="file.fullname"></app-component-file-download>
+                        </td>
+                        <td>
+                                <button class="ml-2" severity="info" pButton type="button" icon="pi pi-eye" label="Перегляд" (click)="showDialog(file)"></button>                                             
+                        </td>                       
+                        </tr>
+                    </table>
+                </div>
+            </td>            
+        </tr>
+    </ng-template>
+    </p-table>
+</div>
+
+<p-paginator
+  (onPageChange)="onPageChange($event)"
+  [first]="first"
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  aria-label="Пагінація результатів"
+></p-paginator>
+
+
+<app-component-only-office-viewer
+  [fileUrl]="pathFile"
+  [fileName]="nameFile"
+  [fileExt]="extFile"
+  [updateTime]="updateTime"
+  aria-label="Перегляд документа "
+></app-component-only-office-viewer> 
