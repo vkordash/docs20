@@ -1,5 +1,5 @@
 {
-  "apiBaseUrl": "http://192.168.77.253:20022",
+  "apiBaseUrl": "https://serv-docs.menarada.gov.ua",
   "nameOrg" : "Менська міська рада",
   "siteUrl": "https://mena.cg.gov.ua",
   "id_org" : 18717,
@@ -12,3 +12,6 @@
     "creatorname": true
   }
 }
+
+
+ 

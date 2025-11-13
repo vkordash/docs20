@@ -19,12 +19,12 @@ export class CardService {
   }
 
     getAttach(params:any): Observable<any> {
-      let x = this.http.get<any>(this.url+"/pub_docs/attach",{ params });
+      let x = this.http.get<any>(this.url+"/card/attach",{ params });
       return x;
     }
 
     getData(id:number): Observable<any> {
-      let x = this.http.get<any>(this.url+"/pub_docs/card?id="+id);
+      let x = this.http.get<any>(this.url+"/card?id="+id);
       return x;
     }
 

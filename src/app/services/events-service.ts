@@ -16,7 +16,7 @@ export class EventsService {
 
   constructor(private http: HttpClient, private config : AppConfigService) { 
      this.url = this.config.apiBaseUrl;  
-  }
+  } 
 
   getData(params:any): Observable<any> {
     let x = this.http.get<any>(this.url+"/events",{ params });

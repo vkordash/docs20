@@ -19,12 +19,14 @@ export class ListDocsService {
   }
 
   getData(params:any): Observable<any> {
-    let x = this.http.get<any>(this.url+"/pub_docs",{ params });
+    //let x = this.http.get<any>(this.url+"/list-docs",{ params });
+    let x = this.http.get<any>(this.url+"/list-docs",{ params });
     return x;
   }
 
   getCnt(params:any): Observable<any> {    
-    let x = this.http.get<any>(this.url+"/pub_docs/cnt",{ params });
+    //let x = this.http.get<any>(this.url+"/list-docs/cnt",{ params });
+    let x = this.http.get<any>(this.url+"/list-docs/cnt",{ params });
     return x;
   }
 }

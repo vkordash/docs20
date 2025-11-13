@@ -19,7 +19,7 @@ export class TypeDocumentsService {
   }
 
    getData(params:any): Observable<any> {
-    let x = this.http.get<any>(this.url+"/typedocs",{ params });
+    let x = this.http.get<any>(this.url+"/type-docs",{ params });
     return x;
   }
 
