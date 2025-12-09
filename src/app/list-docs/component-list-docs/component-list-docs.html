@@ -8,7 +8,7 @@
         <div class="flex flex-column md:flex-row md:align-items-end gap-3 flex-wrap pb-3">
             <!-- Номер -->
             <div class="flex flex-column">
-                <label for="num">Номер</label>
+                <label for="num" class="form-label">Номер</label>
                 <input
                 id="num"
                 type="text"
@@ -21,21 +21,22 @@
 
             <!-- Період -->
             <div class="flex flex-column">
-                <label for="dateRange">Період</label>
-                <p-datepicker 
-                id="dateRange"
-                formControlName="dateRange"
-                selectionMode="range"
-                [showIcon]="true"
-                placeholder="Виберіть період"
-                aria-label="Виберіть період"
-                (onClose)="onSearch()"
-                ></p-datepicker >
+                <span id="dateRangeLabel" class="form-label">Виберіть період</span>
+                    <p-datepicker 
+                    inputId="dateRange"
+                    formControlName="dateRange"
+                    selectionMode="range"
+                    [showIcon]="true"
+                    placeholder="Виберіть період"
+                    aria-labelledby="dateRangeLabel"
+                    (onClose)="onSearch()"
+                    ></p-datepicker >
+
             </div>
 
             <!-- Текст -->
             <div class="flex flex-column">
-                <label for="txt">Текст</label>
+                <label for="txt" class="form-label">Текст</label>
                 <div class="p-inputgroup">
                 <input
                     id="txt"
@@ -50,9 +51,9 @@
 
             <!-- Тип документу -->
             <div class="flex flex-column">
-                <label for="typeDoc">Тип документу</label>
+                <span id="typeDocumentsLabel" class="form-label">Тип документу</span>
                 <p-select
-                id="typeDoc"
+                inputId="typeDoc"
                 formControlName="SelectedTypeDocument"
                 [options]="PubTypeDocuments"
                 placeholder="Тип документу"
@@ -61,14 +62,16 @@
                 [filter]="true"
                 filterBy="name"
                 aria-label="Тип документу"
+                aria-labelledby="typeDocumentsLabel"
                 (onChange)="onSearch()"
                 ></p-select>
             </div>
 
             <div class="flex flex-column">
-                <label for="typeEvent">Подія</label>
+                <span id="typeEventLabel" class="form-label">Подія</span>
                 <p-select
-                id="typeEvent"
+                inputId="typeEvent"
+                aria-labelledby="typeEventLabel"
                 formControlName="SelectedEvent"
                 [options]="PubEvents"
                 placeholder="Подія"
@@ -87,7 +90,7 @@
                 label="Пошук"
                 severity="info"
                 icon="pi pi-search"
-                class="mr-2"
+                class="mr-2 wcag-btn"
                 aria-label="Кнопка пошуку"
                 ></p-button>
             </div>
@@ -97,7 +100,7 @@
                 label="Очистити"
                 severity="info"
                 icon="pi pi-refresh"
-                class="p-button-secondary"
+                class="mr-2 wcag-btn"
                 (click)="onClearForm()"
                 aria-label="Кнопка очистки форми"
                 ></p-button>
@@ -108,7 +111,7 @@
                 label="JSON"
                 severity="info"
                 icon="pi pi-file-import"
-                class="mr-2"
+                class="mr-2 wcag-btn"
                 (click)="onExportJSON()"
                 aria-label="Кнопка експорту данних в форматі JSON"
                 ></p-button>
@@ -119,7 +122,7 @@
                 label="XLSX"
                 severity="info"
                 icon="pi pi-download"
-                class="mr-2"
+                class="mr-2 wcag-btn"
                 (click)="onExportXLSX()"
                 aria-label="Кнопка експорту данних в форматі XLSX"
                 ></p-button>
@@ -131,7 +134,7 @@
     Всього: {{ totalRecords }}
 </div>
     
-<p-progressBar *ngIf="loading" mode="indeterminate" aria-label="Завантаження результатів"></p-progressBar>
+<p-progressBar *ngIf="!loading" mode="indeterminate" aria-label="Завантаження результатів"></p-progressBar>
     <div>
         <p-chip  *ngFor="let _chip of name_event" label="{{_chip}}" [removable]="true" (onRemove)="chipRemove()" />
     </div>
@@ -152,7 +155,9 @@
 
     <ng-template #header>
         <tr>
-        <th aria-hidden="true"></th>
+        <th scope="col">
+            <span class="sr-only">Показати прикріплені файли</span>
+        </th>
         <th scope="col">Номер</th>
         <th scope="col">Дата</th>
         <th scope="col">Назва документу</th>
@@ -178,7 +183,7 @@
                     <a [routerLink]="['/card']" [queryParams]="{'id':item.id_card}" target="_blank">{{ item.title | decodeHtml }}</a>                       
                 </div>
                 <div class="name_menu" (click)="set_name_event(item.event)">{{item.name_event}}</div>
-                <div class="name_menu" (click)="set_type_doc(item.typ)">{{item.type_doc}}</div>
+                <div class="name_menu" (click)="set_type_doc(item.typ)">{{item.name_type}}</div>
             </td>
         </tr>
     </ng-template> 
