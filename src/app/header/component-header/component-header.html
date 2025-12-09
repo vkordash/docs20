@@ -16,13 +16,19 @@
                 <div class="text-logo-1"><h1>{{nameOrg}}</h1></div>
                 <div class="text-logo-2">Чернгівської області</div>
             </div> 
-            <div class="header-eye flex flex-column justify-content-center">
+            <div class="header-eye flex flex-column justify-content-end align-items-end">
                 <!--<a href="#"  target="_blank" class="text-xm p-1 ">
                     <i class="pi pi-eye pr-2"></i>Людям із порушенням зору
                 </a> 
                 <a href="#" class="text-xm p-1 ">
                     <i class="pi pi-search pr-2"></i>Пошук
-                </a>     -->        
+                </a>     --> 
+                <p-button 
+                    aria-label="Кнопка перемикання теми світла темна"
+                    class="m-2 btn-thema"
+                    [icon]="dark=='' ? 'pi pi-sun' : 'pi pi-moon'"
+                    (onClick)="toggleDarkMode()"
+                />    
             </div>    
         </div>    
     </div>    

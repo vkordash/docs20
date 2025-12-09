@@ -84,16 +84,16 @@
        <app-component-file-download-link [fileUrl]="''+file.fullpath" [fileName]="''+file.fullname"></app-component-file-download-link>
       </td>  
       <td>
-        <button
-          pButton
-          type="button"
-          icon="pi pi-eye"
-          class="ml-2"
-          label="Перегляд"
-          (click)="showDialog(file)"
-          aria-label="Переглянути файл"
-        >
-        </button>
+        <p-button
+            type="button"
+            label="Перегляд"
+            severity="info"
+            icon="pi pi-eye"
+            class="ml-2 wcag-btn" 
+           (click)="showDialog(file)"
+            aria-label="Переглянути файл">
+        </p-button>
+
       </td>
       <td>
         <app-component-file-download

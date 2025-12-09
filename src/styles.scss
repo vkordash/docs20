@@ -6,7 +6,7 @@
 
 /* Высококонтрастная кнопка */
 .wcag-btn .p-button {
-    background: #005fcc !important;   /* тёмно-синий, высокий контраст */
+    background: #005fcc !important;   
     border-color: #005fcc !important;
     color: #ffffff !important;
     font-weight: 600;
@@ -19,21 +19,28 @@
 }
 
 /* Focus — обязательный WCAG элемент */
+/* жёлтый WCAG focus (GOV.UK style) */
 .wcag-btn .p-button:focus {
-    outline: 3px solid #ffbf47 !important; /* жёлтый WCAG focus (GOV.UK style) */
+    outline: 3px solid #ffbf47 !important; 
     outline-offset: 2px;
 }
 
 .form-label {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #1a1a1a;
   margin-bottom: 0.4rem;
   display: inline-block;
   line-height: 1.3;
 }
-
+/*
 .p-progressbar-value {
-    background-color: #005fcc  !important; /* Green color */
+    background-color: #005fcc  !important; 
     margin-top: 3px;
+}*/
+
+.btn-thema .p-button{
+    background: #005fcc !important;   
+    border-color: #FFF !important;
+    color: #ffffff !important;
+    font-weight: 600;
 }

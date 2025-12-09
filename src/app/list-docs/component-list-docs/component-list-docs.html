@@ -130,11 +130,11 @@
         </div>
     </form> 
     
-<div class="p-field p-col ml-auto text-right">
+<div class="ml-auto text-right">
     Всього: {{ totalRecords }}
 </div>
     
-<p-progressBar *ngIf="!loading" mode="indeterminate" aria-label="Завантаження результатів"></p-progressBar>
+<p-progressBar *ngIf="loading" mode="indeterminate" aria-label="Завантаження результатів"></p-progressBar>
     <div>
         <p-chip  *ngFor="let _chip of name_event" label="{{_chip}}" [removable]="true" (onRemove)="chipRemove()" />
     </div>
@@ -171,7 +171,7 @@
                     type="button"
                     severity="info"
                     [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
-                    class="p-button-text"
+                    class="p-button-text wcag-btn"
                     (click)="toggleRow(item.id_card, expanded)"
                     aria-label="Кнопка розкриття списку документів">
                 </button>
@@ -200,7 +200,7 @@
                                 <app-component-file-download [FilePath]="file.fullpath" [FileName]="file.fullname"></app-component-file-download>
                         </td>
                         <td>
-                                <button class="ml-2" severity="info" pButton type="button" icon="pi pi-eye" label="Перегляд" (click)="showDialog(file)"></button>                                             
+                                <p-button class="ml-2 wcag-btn" type="button" icon="pi pi-eye" label="Перегляд" aria-label="Перегляд файлу" (click)="showDialog(file)"></p-button>                                             
                         </td>                       
                         </tr>
                     </table>

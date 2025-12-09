@@ -1,12 +1,13 @@
-<button 
-    pButton
+<p-button
     type="button"
-    icon="pi pi-download"
-    class="ml-2" 
-    severity="info"
     label="Завантажити"
+    severity="info"
+    icon="pi pi-download"
+    class="ml-2 wcag-btn" 
     (click)="downloadFile()"
+    aria-label="Кнопка завантаження файлу"
     [disabled]="downloading">
-</button>
+</p-button>
 
 <p-progressBar *ngIf="downloading" [value]="progress" [showValue]="true" styleClass="mt-3"></p-progressBar>
+

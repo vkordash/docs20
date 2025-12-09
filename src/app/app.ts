@@ -11,5 +11,5 @@ import { ComponentFooter } from './footer/component-footer/component-footer';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('docs20');
+  protected readonly title = signal('Сервіс роботи з документами >');
 }

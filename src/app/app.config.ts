@@ -4,12 +4,14 @@ import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import { provideHttpClient } from '@angular/common/http';
 import Aura from '@primeuix/themes/aura';
-
+import { myAura } from './presets/my-aura.preset';
+import { diaPreset } from './presets/dia.preset';
 import { routes } from './app.routes';
 import { AppConfigService } from './services/app-config-service';
 
 // Инициализация конфига
 function initializeApp(appConfigService: AppConfigService) {
+  console.log(Aura);
       return () => appConfigService.loadConfig();
     }
 export const appConfig: ApplicationConfig = {
@@ -21,7 +23,10 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
         providePrimeNG({
             theme: {
-                preset: Aura
+                preset: myAura,
+                options: {
+                    darkModeSelector: '.my-app-dark'
+                }
             }
         }),
     AppConfigService,
