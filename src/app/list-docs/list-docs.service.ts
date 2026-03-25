@@ -20,7 +20,7 @@ export class ListDocsService {
 
   getData(params:any): Observable<any> {
     //let x = this.http.get<any>(this.url+"/list-docs",{ params });
-    let x = this.http.get<any>(this.url+"/list-docs",{ params });
+    let x = this.http.get<any>(this.url+"/list-docs/",{ params });
     return x;
   }
 

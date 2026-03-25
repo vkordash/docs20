@@ -26,9 +26,11 @@
                     inputId="dateRange"
                     formControlName="dateRange"
                     selectionMode="range"
+                    [showClear]="true"
                     [showIcon]="true"
                     placeholder="Виберіть період"
                     aria-labelledby="dateRangeLabel"
+                    (onClear)="onDateCleared()"
                     (onClose)="onSearch()"
                     ></p-datepicker >
 

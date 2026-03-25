@@ -135,7 +135,13 @@ export class ComponentListDocs implements OnInit {
   PubTypeDocuments : ITypeDocuments[] = [];
 
   SelectedEvent?: IEvents;
-  SelectedTypeDocument?: ITypeDocuments ;
+  SelectedTypeDocument?: ITypeDocuments;
+
+  /*se: number = 0;
+  std: number = 0;
+  dateParam: string = '';
+  txtParams: string = '';
+  numParams: string = '';*/
 
 
   constructor(
@@ -149,20 +155,66 @@ export class ComponentListDocs implements OnInit {
     private fb: FormBuilder, 
     private cd: ChangeDetectorRef,
     private datePipe: DatePipe
-  ) {}
+  ) {
+
+    console.log('constr')
+  }
 
   ngOnInit(): void {
-     this.loading = true; 
-     this.initForm();   
-    if (this.newSearch) {
-      this.getDataEvents();      
-    }      
-    else {
-      this.getData(); 
-    }
+      console.log('OnInit')
+      this.loading = true; 
+      
+      this.route.queryParams.subscribe(params => {
+       // this.se= +params['se'] || 0;
+       // this.std= +params['std'] || 0;
+        //this.dateParam = params['dateRange'] || '';
+        //this.txtParams = params['txt'] || '';
+        //this.numParams = params['num'] || '';
+
+        this.SearchData.num=params['num'] || null;
+        this.SearchData.txt=params['txt'] || null;
+        this.SearchData.pub_event = +params['pub_event'] || 0;
+        this.SearchData.pub_type_docs =  +params['pub_type_docs'] || 0;
+
+
+        if (params['dateRange'] ) {
+          // Разделяем строку "2023-10-01,2023-10-31" на массив дат
+          const dates = params['dateRange'] .split(',');
+          if (dates.length === 2) {
+            const dateRangeValue = [new Date(dates[0]), new Date(dates[1])];
+            Object.assign(this.SearchData, {
+              fromDate: dateRangeValue[0].toISOString().split('T')[0],
+              toDate: dateRangeValue[1].toISOString().split('T')[0]
+            });
+          } else {
+            delete this.SearchData.fromDate;
+            delete this.SearchData.toDate;
+          }
+        }
+        
+        console.log('QueryParams: ', this.SearchData );
+        //const num = params['num']; 
+        //const dateRange = params['dateRange']; 
+        //const txt = params['txt'];
+        //const SelectedTypeDocument = params['SelectedTypeDocument'];
+        //const SelectedEvent = params['SelectedEvent'];        
+        //this.initForm(params);   
+        
+
+        this.initForm();   
+        if (this.newSearch) {
+          this.getDataEvents();      
+        }      
+        else {
+          this.getData(); 
+        }
+      });
+
+
+    
   }   
 
-  initForm(){
+  /*initForm(){
     this.searchForm = this.fb.group({
       num: [''],
       dateRange: [null],
@@ -170,28 +222,100 @@ export class ComponentListDocs implements OnInit {
       SelectedTypeDocument: [null],
       SelectedEvent: [null]
     });
+  }*/
+
+  // Принимаем параметры для инициализации значений по умолчанию
+  initForm(): void {
+    console.log('initForm');
+    
+
+    let dateRangeValue = null;
+
+    /*if (this.dateParam) {
+      // Разделяем строку "2023-10-01,2023-10-31" на массив дат
+      //const dates = this.dateParam.split(',');
+      const dates = this.dateParam.split(',');
+      if (dates.length === 2) {
+        dateRangeValue = [new Date(dates[0]), new Date(dates[1])];
+      }
+    }*/
+
+    if (this.SearchData.fromDate && this.SearchData.toDate) {
+      dateRangeValue = [new Date(this.SearchData.fromDate), new Date(this.SearchData.toDate)];
+    }
+    
+    this.searchForm = this.fb.group({
+      num: [this.SearchData.num || ''],
+      dateRange: [dateRangeValue || null],
+      txt: [this.SearchData.txt || ''],
+      SelectedTypeDocument: [null],
+      SelectedEvent: [null]
+    });
+
+      this.searchForm.get('dateRange')?.valueChanges.subscribe(value => {
+          if (value === null) {
+            this.onDateCleared();
+          }
+        });
+
+    
+
+    if (this.SearchData.pub_event!=0) { 
+          this.SelectedEvent = this.PubEvents.find(e => e.id === this.SearchData.pub_event); 
+          if (this.SelectedEvent) {
+            this.searchForm.get('SelectedEvent')?.setValue(this.SelectedEvent);
+          }
+        }
+
+    if (this.SearchData.pub_type_docs!=0) { 
+          this.SelectedTypeDocument = this.PubTypeDocuments.find(e => e.id === this.SearchData.pub_type_docs); 
+          if (this.SelectedTypeDocument) {
+            this.searchForm.get('SelectedTypeDocument')?.setValue(this.SelectedTypeDocument);
+          }
+        } 
+    
+    
+
+    this.getCnt();
   }
 
   getDataEvents(): void {        
     this.EventsService.getData({})
       .subscribe(data => {
-        this.PubEvents = data;  
+        this.PubEvents = data; 
+        if (this.SearchData.pub_event!=0) { 
+          this.SelectedEvent = this.PubEvents.find(e => e.id === this.SearchData.pub_event); 
+          if (this.SelectedEvent) {
+            this.searchForm.get('SelectedEvent')?.setValue(this.SelectedEvent);
+          }
+        }
         this.cd.detectChanges();
         this.getDataTypeDocuments(); 
+        console.log(data);
       });      
   }
 
   getDataTypeDocuments(): void {        
     this.TypeDocumentsService.getData({})
       .subscribe(data => {
-        this.PubTypeDocuments = data; 
+        this.PubTypeDocuments = data;
+        if (this.SearchData.pub_type_docs!=0) { 
+          this.SelectedTypeDocument = this.PubTypeDocuments.find(e => e.id === this.SearchData.pub_type_docs); 
+          if (this.SelectedTypeDocument) {
+            this.searchForm.get('SelectedTypeDocument')?.setValue(this.SelectedTypeDocument);
+          }
+        } 
+        console.log(data);
         this.cd.detectChanges(); 
         this.getCnt();         
       });      
   }    
    
-  getData(): void {        
-    this.ListDocsService.getData(this.SearchData)
+  getData(): void { 
+    const filteredParams = Object.fromEntries(
+      Object.entries(this.SearchData).filter(([_, value]) => value != null && value !== '')
+    );       
+    this.ListDocsService.getData(filteredParams)
       .subscribe(data => {
         this.listdocs = data;  
         this.loading = false;
@@ -200,7 +324,10 @@ export class ComponentListDocs implements OnInit {
   }
   
   getCnt() : void {
-      this.ListDocsService.getCnt(this.SearchData)
+      const filteredParams = Object.fromEntries(
+        Object.entries(this.SearchData).filter(([_, value]) => value != null && value !== '')
+      ); 
+      this.ListDocsService.getCnt(filteredParams)
       .subscribe(cnt => {
         this.totalRecords = cnt; 
         this.first = 0;
@@ -236,6 +363,7 @@ export class ComponentListDocs implements OnInit {
     this.newSearch = true;
     this.onSearch();
   }
+
   chipRemove(){
     //this.name_menu = [];
     if (this.SearchData.id_menu) delete(this.SearchData.id_menu);
@@ -269,7 +397,41 @@ showDialog(file:any){
 }
 
 onSearch(): void{
-    this.loading = true;
+
+
+    const range = this.searchForm.get('dateRange')?.value; // [Date, Date]
+    let dateQuery = null;
+
+    if (range && range[0] && range[1]) {
+      // Форматируем в YYYY-MM-DD
+      const start = range[0].toISOString().split('T')[0];
+      const end = range[1].toISOString().split('T')[0];
+      dateQuery = `${start},${end}`;
+    }
+
+    // 2. Формируем объект параметров
+    const queryAllParams = {
+      num: this.searchForm.value.num || null,
+      txt: this.searchForm.value.txt || null,
+      dateRange: dateQuery,
+      // Если p-select возвращает объект, берем только его ID
+      pub_type_docs: this.searchForm.value.SelectedTypeDocument?.id || null,
+      pub_event: this.searchForm.value.SelectedEvent?.id || null
+    };
+    
+    console.log(queryAllParams);
+
+    const queryParams = Object.fromEntries(
+      Object.entries(queryAllParams).filter(([_, value]) => value != null && value !== '')
+    );
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: queryParams,
+    //  queryParamsHandling: 'merge' // Сохраняем остальные фильтры
+    });
+
+    /*this.loading = true;
     this.SearchData.offset = 0;
     this.newSearch = true;   
     
@@ -292,7 +454,14 @@ onSearch(): void{
     this.SearchData.pub_event = formData.SelectedEvent?.id ?? 0;
     this.SearchData.pub_type_docs = formData.SelectedTypeDocument?.id ?? 0;
 
-    this.getCnt();
+    this.getCnt();*/
+
+  }
+
+  onDateCleared():void{
+    delete this.SearchData.fromDate;
+    delete this.SearchData.toDate;
+    this.onSearch();
   }
 
   onClearForm(): void {
