@@ -171,8 +171,8 @@ export class ComponentListDocs implements OnInit {
         //this.txtParams = params['txt'] || '';
         //this.numParams = params['num'] || '';
 
-        this.SearchData.num=params['num'] || null;
-        this.SearchData.txt=params['txt'] || null;
+        this.SearchData.num=params['num'] || '';
+        this.SearchData.txt=params['txt'] || '';
         this.SearchData.pub_event = +params['pub_event'] || 0;
         this.SearchData.pub_type_docs =  +params['pub_type_docs'] || 0;
 
@@ -485,6 +485,7 @@ onSearch(): void{
     this.ListDocsService.getData(this.SearchData)
       .subscribe({        
          next: (data) => {          
+          console.log(data);
           const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(data);
           const workbook: XLSX.WorkBook = {
             Sheets: { 'Дані': worksheet },
@@ -528,6 +529,7 @@ onSearch(): void{
     this.ListDocsService.getData(this.SearchData)
       .subscribe({        
          next: (data) => {
+          console.log(data);
           const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
           const url = window.URL.createObjectURL(blob);
 

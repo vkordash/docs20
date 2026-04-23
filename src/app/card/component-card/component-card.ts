@@ -42,6 +42,9 @@ export class ComponentCard {
       title :""
   };
 
+  ParentCard : CardInterface | null = null;
+  ChildrenCards : CardInterface [] = [];
+
   show_fields!: {
     issueddate: true,
     validfrom: true,
@@ -79,6 +82,24 @@ export class ComponentCard {
         this.cd.detectChanges();
         console.log(data);             
       });      
+  }
+
+  getParentCard(): void {
+    this.CardService.getParentCard(this.id_card)
+      .subscribe(data => {
+        this.ParentCard = data;  
+        this.cd.detectChanges();
+        console.log(data);             
+      });  
+  }
+
+  getChildrenCards():void {
+    this.CardService.getChildrenCards(this.id_card)
+      .subscribe(data => {
+        this.ChildrenCards = data;  
+        this.cd.detectChanges();
+        console.log(data);             
+      });  
   }
 
   showDialog(file:any){

@@ -83,7 +83,7 @@ export class ComponentOnlyOfficeViewer  implements OnChanges {
     };
 
     console.log(config);
-    // @ts-ignore
+    // @ts-ignoren
     this.Editor = new DocsAPI.DocEditor('onlyoffice-editor', config);
   }
 
@@ -92,7 +92,7 @@ export class ComponentOnlyOfficeViewer  implements OnChanges {
     return btoa(url + unique).substring(0, 20);
   }
 
-  private getDocumentType(extension: string): 'text' | 'spreadsheet' | 'pdf' {
+  /*private getDocumentType(extension: string): 'text' | 'spreadsheet' | 'pdf' {
     const textTypes = ['doc', 'docx', 'odt', 'rtf', 'txt'];
     const spreadsheetTypes = ['xls', 'xlsx', 'ods', 'csv'];
     const pdfTypes = ['pdf'];
@@ -106,8 +106,27 @@ export class ComponentOnlyOfficeViewer  implements OnChanges {
     } else {
       return 'text'; // по умолчанию
     }
-  }
+  }*/
 
+  private getDocumentType(extension: string): 'word' | 'cell' | 'slide' | 'pdf' | 'diagram' {
+  const ext = extension.toLowerCase();
+
+  const types = {
+      word: ['doc', 'docx', 'docm', 'dot', 'dotx', 'dotm', 'odt', 'ott', 'rtf', 'txt', 'html', 'htm', 'md', 'fb2', 'epub', 'pages'],
+      cell: ['xls', 'xlsx', 'xlsm', 'xlt', 'xltx', 'xltm', 'xlsb', 'ods', 'ots', 'csv', 'numbers', 'et', 'ett'],
+      slide: ['ppt', 'pptx', 'pptm', 'pot', 'potx', 'potm', 'pps', 'ppsx', 'ppsm', 'odp', 'otp', 'key', 'dps', 'dpt'],
+      pdf: ['pdf', 'oxps', 'xps', 'djvu'],
+      diagram: ['vsdx', 'vsdm', 'vssx', 'vssm', 'vstx', 'vstm']
+    };
+
+    if (types.cell.includes(ext)) return 'cell';
+    if (types.slide.includes(ext)) return 'slide';
+    if (types.pdf.includes(ext)) return 'pdf';
+    if (types.diagram.includes(ext)) return 'diagram';
+    
+    // По умолчанию 'word' (включает docx, txt, md и т.д.)
+    return 'word';
+  }
   onHide(){
     console.log('Hide');
     this.Editor.destroy();

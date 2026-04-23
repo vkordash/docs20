@@ -28,5 +28,14 @@ export class CardService {
       return x;
     }
 
+    getParentCard(id:number): Observable<any> {
+      let x = this.http.get<any>(this.url+"/parrent_card?id="+id);
+      return x;
+    }
+
+    getChildrenCards(id:number): Observable<any> {
+      let x = this.http.get<any>(this.url+"/children_cards?id="+id);
+      return x;
+    }
 
 }
