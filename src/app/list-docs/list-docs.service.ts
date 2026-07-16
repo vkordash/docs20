@@ -8,25 +8,36 @@ import { AppConfigService } from '../services/app-config-service';
 })
 export class ListDocsService {
 
-  private url:string = '';
- 
-  httpOptions = {
-    headers: new HttpHeaders({ 'Content-Type': 'application/json' })
-  };
+  private url: string = '';
 
-  constructor(private http: HttpClient, private config : AppConfigService) { 
-     this.url = this.config.apiBaseUrl;  
+  constructor(private http: HttpClient, private config: AppConfigService) { 
+    this.url = this.config.apiBaseUrl;  
   }
 
-  getData(params:any): Observable<any> {
-    //let x = this.http.get<any>(this.url+"/list-docs",{ params });
-    let x = this.http.get<any>(this.url+"/list-docs/",{ params });
-    return x;
+  /**
+   * Динамически генерирует заголовки для каждого запроса,
+   * чтобы всегда считывать актуальный путь из адресной строки.
+   */
+  private getHttpOptions(params: any) {
+    const pathSegments = window.location.pathname.split('/').filter(Boolean);
+    const currentCatalog = pathSegments.length > 0 ? pathSegments[0] : 'rootDir';
+    console.log(currentCatalog);
+    return {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+        'X-Project-Catalog': currentCatalog
+      }),
+      params: params // Передаем входящие query-параметры
+    };
   }
 
-  getCnt(params:any): Observable<any> {    
-    //let x = this.http.get<any>(this.url+"/list-docs/cnt",{ params });
-    let x = this.http.get<any>(this.url+"/list-docs/cnt",{ params });
-    return x;
+  getData(params: any): Observable<any> {
+    // ТЕПЕРЬ ИСПРАВЛЕНО: Передаем сгенерированные опции, содержащие и headers, и params
+    return this.http.get<any>(`${this.url}/list-docs/`, this.getHttpOptions(params));    
   }
+
+  getCnt(params: any): Observable<any> {    
+    // ТЕПЕРЬ ИСПРАВЛЕНО: Передаем сгенерированные опции, содержащие и headers, и params
+    return this.http.get<any>(`${this.url}/list-docs/cnt`, this.getHttpOptions(params));
+  } 
 }

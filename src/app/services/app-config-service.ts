@@ -13,10 +13,10 @@ export class AppConfigService {
 
   loadConfig(): Promise<void> {
     return firstValueFrom(
-      this.http.get('/config/app.config.json')
+      this.http.get('./config/app.config.json')
     ).then(config => {
       this.config = config;
-   //   console.log('✅ App config loaded:', this.config);
+      console.log('✅ App config loaded:', this.config);
     }).catch(err => {
       console.error('❌ Error loading app.config.json:', err);
       return Promise.reject(err);
