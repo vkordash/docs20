@@ -145,7 +145,7 @@ export class ComponentListDocs implements OnInit {
 
 
   constructor(
-    private config : AppConfigService, 
+    public config : AppConfigService, 
     private ListDocsService : ListDocsService,  
     private CardService: CardService, 
     private EventsService: EventsService, 
@@ -157,11 +157,12 @@ export class ComponentListDocs implements OnInit {
     private datePipe: DatePipe
   ) {
 
-    console.log('constr')
+  //  console.log('constr')
   }
 
   ngOnInit(): void {
-      console.log('OnInit')
+    //  console.log('OnInit');
+      console.log(this.config.loadConfig);
       this.loading = true; 
       
       this.route.queryParams.subscribe(params => {
@@ -226,7 +227,7 @@ export class ComponentListDocs implements OnInit {
 
   // Принимаем параметры для инициализации значений по умолчанию
   initForm(): void {
-    console.log('initForm');
+  //  console.log('initForm');
     
 
     let dateRangeValue = null;

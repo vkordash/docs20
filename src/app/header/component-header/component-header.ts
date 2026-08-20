@@ -26,6 +26,7 @@ export class ComponentHeader implements OnInit{
   
  
   ngOnInit() {
+  //  console.log(this.config);
     this.nameOrg = this.config.nameOrg;
   }
 

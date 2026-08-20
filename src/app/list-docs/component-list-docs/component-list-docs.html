@@ -7,17 +7,20 @@
         >
         <div class="flex flex-column md:flex-row md:align-items-end gap-3 flex-wrap pb-3">
             <!-- Номер -->
-            <div class="flex flex-column">
-                <label for="num" class="form-label">Номер</label>
-                <input
-                id="num"
-                type="text"
-                pInputText
-                formControlName="num"
-                aria-label="Номер документа"
-                (change)="onSearch()"
-                />
-            </div>
+            @if (config.isSearch('num')) {
+                <div class="flex flex-column">
+                    <label for="num" class="form-label">Номер</label>
+                    <input
+                    id="num"
+                    type="text"
+                    pInputText
+                    formControlName="num"
+                    aria-label="Номер документа"
+                    (change)="onSearch()"
+                    />
+                </div>
+            } 
+            
 
             <!-- Період -->
             <div class="flex flex-column">
@@ -107,28 +110,33 @@
                 aria-label="Кнопка очистки форми"
                 ></p-button>
             </div>
-           <!-- <div class="flex flex-column">
-                <p-button
-                type="button"n
-                label="JSON"
-                severity="info"
-                icon="pi pi-file-import"
-                class="mr-2 wcag-btn"
-                (click)="onExportJSON()"
-                aria-label="Кнопка експорту данних в форматі JSON"
-                ></p-button>
-            </div>
-            <div class="flex flex-column">
-                <p-button
-                type="button"
-                label="XLSX"
-                severity="info"
-                icon="pi pi-download"
-                class="mr-2 wcag-btn"
-                (click)="onExportXLSX()"
-                aria-label="Кнопка експорту данних в форматі XLSX"
-                ></p-button>
-            </div>     -->
+
+            @if (config.isExports('exportJSON')) {
+                <div class="flex flex-column">
+                    <p-button
+                    type="button"n
+                    label="JSON"
+                    severity="info"
+                    icon="pi pi-file-import"
+                    class="mr-2 wcag-btn"
+                    (click)="onExportJSON()"
+                    aria-label="Кнопка експорту данних в форматі JSON"
+                    ></p-button>
+                </div>
+            }
+            @if (config.isExports('exportXLSX')) {
+                <div class="flex flex-column">
+                    <p-button
+                    type="button"
+                    label="XLSX"
+                    severity="info"
+                    icon="pi pi-download"
+                    class="mr-2 wcag-btn"
+                    (click)="onExportXLSX()"
+                    aria-label="Кнопка експорту данних в форматі XLSX"
+                    ></p-button>
+                </div>
+            }
         </div>
     </form> 
     
